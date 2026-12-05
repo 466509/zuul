@@ -3,15 +3,23 @@
 
 #include <iostream>
 #include "room.h"
+#include <vector>
+#include "commandWords.h"
 
 using namespace std;
 
 class Game {
+ private:
   vector<Room*> rooms;
-  void play();
+  vector<Item*> inventory;
+  Room* currentRoom;
+  bool finished;
   void processCommand();
   void goRoom();
-  sbool tryEscape();
+  bool tryEscape();
+ public:
+  Game();
+  void play();
 };
 
 #endif
