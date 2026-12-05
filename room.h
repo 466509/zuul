@@ -11,7 +11,7 @@ using namespace std;
 
 class Room {
  private:
-  char description[100];
+  char description[200];
   map<int, Room*> exits;
   vector<Item*> items;
  public:

@@ -35,6 +35,7 @@ void Room::getExitString() {
 }
 
 void Room::getLongDescription() {
+  cout << endl;
   cout << "You are " << description << "." << endl;
   getExitString();
   getItemString();
