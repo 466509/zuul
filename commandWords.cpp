@@ -15,7 +15,7 @@ CommandWords::CommandWords() {
 }
 
 bool CommandWords::isCommand(const char command[]) {
-  for (int i=0; i<5; i++) {
+  for (int i=0; i<7; i++) {
     if (strcmp(validCommands[i], command) == 0) {
       return true;
     }
@@ -24,8 +24,8 @@ bool CommandWords::isCommand(const char command[]) {
 }
 
 void CommandWords::showAll() {
-  for (int i=0; i<5; i++) {
-    cout << validCommands[i] << " ";
+  for (int i=0; i<7; i++) {
+    cout << "type one of the following: " << validCommands[i] << " ";
   }
   cout << endl;
 }

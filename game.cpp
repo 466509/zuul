@@ -7,18 +7,18 @@ using namespace std;
 
 Game::Game() {
   finished = false;
-  Room* outside = new Room("You're outside a cabin");
-  Room* hallway = new Room("You're in a hallway");
-  Room* exit = new Room("You're at the exit");
+  Room* outside = new Room("outside a cabin");
+  Room* hallway = new Room("in a hallway");
+  Room* exit = new Room("at the exit");
 
   rooms.push_back(outside);
   rooms.push_back(hallway);
   rooms.push_back(exit);
 
-  outside->setExit(1, hallway);
-  hallway->setExit(2, outside);
+  outside->setExit(2, hallway);
+  hallway->setExit(4, outside);
   hallway->setExit(3, exit);
-  exit-> setExit(4, hallway);
+  exit-> setExit(1, hallway);
 
   Item* key = new Item("key", "A small golden key");
   hallway->addItem(key);
@@ -38,11 +38,10 @@ void Game::play() {
 void Game::processCommand() {
   char command[20];
   CommandWords commands;
-  cout << "What would you like to do?";
+  cout << "What would you like to do? (go, quit, help, take, drop, use, inventory) ";
   cin >> command;
   if (commands.isCommand(command) == false) {
     cout << "I don't understand that command" << endl;
-    commands.showAll();
     return;
   }
   if (strcmp(command, "go") == 0) {
@@ -53,24 +52,28 @@ void Game::processCommand() {
   }
   else if (strcmp(command, "take") == 0) {
     char itemName[20];
-    cout << "Take what?";
+    cout << "Take what? ";
     cin >> itemName;
+    bool found = false;
+
     //look for item in the inventory
-    for (int i=0; i<inventory.size(); i++) {
+    for (int i=0; i<currentRoom->getItemCount(); i++) {
       Item* item = currentRoom->getItem(i);
-      if (strcmp(inventory[i]->getName(), itemName) == 0) {
-        inventory.push_back(item);
+      if (strcmp(item->getName(), itemName) == 0) {
+        inventory.push_back(item); //add item to player's inventory
         currentRoom->removeItem(item);  
-        inventory.erase(inventory.begin() + i);
         cout << "You picked up the " << itemName << endl;
-        return;
+        found = true;
+        break;
       }
     }
-    cout << "That item is not there" << endl;
+    if (found == false) {
+      cout << "That item is not there" << endl;
+    }
   }
   else if (strcmp(command, "drop") == 0) {
     char itemName[20];
-    cout << "Drop what?";
+    cout << "Drop what? ";
     cin >> itemName;
     //look for item in the inventory
     for (int i=0; i<inventory.size(); i++) {
@@ -84,7 +87,24 @@ void Game::processCommand() {
     cout << "You don't have that item" << endl;
   }
   else if (strcmp(command, "use") == 0) {
-    tryEscape();
+    char itemName[20];
+    cout << "What item would you like to use? ";
+    cin >> itemName;
+    bool found = false;
+    for (int i=0; i<inventory.size(); i++) {
+      if (strcmp(inventory[i]->getName(), itemName) == 0) {
+        found = true;
+        if (tryEscape(inventory[i])) {
+          return;
+        } else {
+          cout << "You cannot use that item here" << endl; 
+        }
+        break;
+      }
+    }
+    if (found == false) {
+      cout << "You don't have that item" << endl;
+    }
   }
   else if (strcmp(command, "inventory") == 0) {
     cout << "Your inventory: ";
@@ -127,10 +147,10 @@ void Game::goRoom() {
   }
 }
 
-bool Game::tryEscape() {
+bool Game::tryEscape(Item* item) {
   if(currentRoom == rooms[2]) {
     for (int i=0; i<inventory.size(); i++) {
-      if (strcmp(inventory[i]->getName(), "key") ==0) {
+      if (strcmp(item->getName(), "key") ==0) {
         cout << "You opened the exit with the key and ecaped!" << endl;
         finished = true;
         return true;

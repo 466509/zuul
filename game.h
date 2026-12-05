@@ -16,7 +16,7 @@ class Game {
   bool finished;
   void processCommand();
   void goRoom();
-  bool tryEscape();
+  bool tryEscape(Item* item);
  public:
   Game();
   void play();

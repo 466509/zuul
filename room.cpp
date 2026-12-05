@@ -20,16 +20,16 @@ const char* Room::getShortDescription() {
 void Room::getExitString() {
   cout << "Exits: ";
   if (exits.find(1)!=exits.end()){
-    cout << "NORTH";
+    cout << "NORTH ";
   }
   if (exits.find(2)!=exits.end()){ 
-    cout << "SOUTH";  
+    cout << "EAST ";  
   }
   if (exits.find(3)!=exits.end()){ 
-    cout << "EAST";  
+    cout << "SOUTH ";  
   }
   if (exits.find(4)!=exits.end()){ 
-    cout << "WEST";  
+    cout << "WEST ";  
   }
   cout << endl;
 }
