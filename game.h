@@ -8,23 +8,24 @@
 
 using namespace std;
 
+//game class contains the main game loop, inventory, rooms, and win logic
 class Game {
  private:
-  vector<Room*> rooms;
-  vector<Item*> inventory;
-  vector<Item*> allItems;
-  Room* currentRoom;
-  bool finished;
-  bool doorUnlocked;
-  bool windowOpened;
+  vector<Room*> rooms; //collection of all rooms in the game
+  vector<Item*> inventory; //player's carried items
+  vector<Item*> allItems; //collection of all items
+  Room* currentRoom; //pointer to the room the player is currently in
+  bool finished; //tracks whether the game has ended
+  bool doorUnlocked; //tracks if the cabin entrance door is unlocked
+  bool windowOpened; //tracks if the attic window is broken open
 
-  void processCommand();
-  void goRoom();
-  bool tryEscape(Item* item);
+  void processCommand(); //processes user input commands
+  void goRoom(); //handles player movement between rooms
+  bool tryEscape(Item* item); //handles logic when using items
  public:
-  Game();
-  ~Game();
-  void play();
+  Game(); //constructor
+  ~Game(); //desctructor
+  void play(); //starts the main game loop
 };
 
 #endif

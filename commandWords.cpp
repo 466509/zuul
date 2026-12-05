@@ -4,6 +4,7 @@
 
 using namespace std;
 
+//constuctor
 CommandWords::CommandWords() {
   validCommands[0] = "go";
   validCommands[1] = "quit";
@@ -14,6 +15,7 @@ CommandWords::CommandWords() {
   validCommands[6] = "inventory";
 }
 
+//checks if the user entered a valid command
 bool CommandWords::isCommand(const char command[]) {
   for (int i=0; i<7; i++) {
     if (strcmp(validCommands[i], command) == 0) {
@@ -23,6 +25,7 @@ bool CommandWords::isCommand(const char command[]) {
   return false;
 }
 
+//prints all commands to the user for help
 void CommandWords::showAll() {
   for (int i=0; i<7; i++) {
     cout << "type one of the following: " << validCommands[i] << " ";
